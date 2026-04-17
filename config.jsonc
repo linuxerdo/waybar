@@ -1,0 +1,165 @@
+[
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 4, 
+    
+
+    "modules-left": [
+        "hyprland/workspaces",
+	"tray"
+    ],
+    "modules-center": [
+	"custom/playerinfo"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "network",
+        "power-profiles-daemon",
+	"temperature",
+        "backlight",
+        "battery",
+	"clock"
+    ],
+
+        "hyprland/workspaces": {
+        "on-click": "activate",
+        "format": "{icon}",
+        "format-icons": {
+            "default": "",
+            "1": "󰊠",
+            "2": "󰊠",
+            "3": "󰊠",
+            "4": "󰊠",
+            "active": "󰮯",
+            "urgent": "󰊠"
+        },
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+	    "6": [],
+	    "7": []
+        }
+    },
+
+    "tray": {
+        //"icon-size": 21,
+        "spacing": 10,
+        "icons": {
+        "blueman": "bluetooth"
+         }
+    },
+
+    "clock": {
+        // "timezone": "America/New_York",
+	"tooltip": true,
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+//    "cpu": {
+//        "format": "{usage}% ",
+//        "tooltip": false
+//    },
+//    "memory": {
+//        "format": "{}% "
+//    },
+    "temperature": {
+        // "thermal-zone": 2,
+        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 80,
+        // "format-critical": "{temperatureC}°C {icon}",
+        "format": "{temperatureC}°C {icon}",
+        "format-icons": ["", "", ""]
+    },
+    "backlight": {
+        // "device": "acpi_video1",
+        "format": "{percent}% {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""]
+    },
+    "battery": {
+        "states": {
+            // "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon} ",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% 󰚥",
+        "format-alt": "{time} {icon}",
+        "format-good": "", // An empty format will hide the module
+        "format-full": "󰁹",
+        "format-icons": ["", "", "", "", " "]
+    },
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": "{signalStrength}%  ",
+        "format-ethernet": "{ipaddr}/{cidr} 󰈁",
+        "tooltip-format": "{essid} {ifname} via {gwaddr} ",
+        "format-linked": "(No IP)",
+        "format-disconnected": "  󰖪  ",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+    "pulseaudio": {
+        // "scroll-step": 1, // %, can be a float
+        "format": "{volume}% {icon} ",
+        "format-bluetooth": "{volume}% {icon}",
+        "format-bluetooth-muted": " {icon}",
+        "format-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+
+//    "custom/power": {
+//      "format" : "⏻ ",
+//		"tooltip": false,
+//		"menu": "on-click",
+//		"menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
+//		"menu-actions": {
+//			"shutdown": "shutdown",
+//			"reboot": "reboot",
+//			"suspend": "systemctl suspend",//			"hibernate": "systemctl hibernate"
+//		}
+//    }
+
+    "custom/playerinfo": {
+            "format": "&lt; {} &gt;",
+            "exec": "~/.config/waybar/playerinfo.sh",
+            "escape": true,
+            "interval": 1,
+            "tooltip": true,
+            "on-click-middle": "playerctl play-pause",
+            "on-click-right": "playerctl next",
+            "on-click-left": "playerctl previous"
+    }
+
+},
+
+    {
+       "name": "overlay",
+        "layer": "bottom", // Waybar at top layer
+        "position": "top", // Waybar position (top|bottom|left|right)
+        "height": 30, // Waybar height (to be removed for auto height)
+        "modules-center": ["custom/cava"],
+        "margin-top": -30,
+        "exclusive": false,
+        "passtrough": true,
+        "width": 300,
+        "custom/cava": {
+            "format": "{}",
+            "exec": "~/.config/waybar/cava.sh"
+        }	 
+    }
+]
